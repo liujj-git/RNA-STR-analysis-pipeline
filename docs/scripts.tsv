@@ -1,0 +1,16 @@
+step	file	depends_on	task
+01	scripts/01_catalog.R	-	Catalogue, ploidy flags, read depth and call rates | Fig. 2, S2-S5
+02	scripts/02_annotation.R	-	VEP consequence hierarchy and intergenic categories | Fig. S6
+03	scripts/03_composition.R	01,02	Genomic distribution and motif patterns | Fig. 3, S7-S9, Table S5
+04	scripts/04_concordance.R	02	Genotype agreement, reference deviation and sequence differences | Fig. 4, S10-S11, S13-S14
+05	scripts/05_allelic.R	-	Allelic dropout and read imbalance | Fig. 5 and Fig. S15
+06	scripts/06_diversity.R	01,02	Sequence-aware allele counts and diversity | Fig. 6, Fig. S16 and Tables S7-S8
+07	scripts/07_disease.R	-	ExpansionHunter repeat-length estimates and technical replicate concordance | Figs. S17-S18
+08	scripts/08_expression.R	-	Expression matrix and covariates after combining technical replicates by individual
+09	scripts/09_estr.R	02,08	Intronic eSTRs, BH correction and PC1 sensitivity | Fig. S1, Table S11
+10	scripts/10_depth.R	05	Duplicate burden, depth sensitivity and replicate imbalance
+11	scripts/11_replicates.R	04	Technical replicate comparisons and reference deviation
+12	scripts/12_support.R	04,06	Allele observation counts and exact sequence confirmation
+13	scripts/13_alignment.R	04	Participant-balanced agreement by alignment feature | Fig. S12 and Table S6
+14	scripts/14_intergenic.R	02,12	Intergenic annotations, sequence support and alignment risk
+15	scripts/15_supplementary.R	01,03,06,09,12,14	Supplementary tables | Tables S3, S5, S7 and S11
